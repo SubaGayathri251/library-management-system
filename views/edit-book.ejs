@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book - Library Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Library Management System</h2>
+            </div>
+            <div class="nav-menu">
+                <span>Welcome, <%= user.username %>!</span>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/books">Books</a>
+                <a href="/add-book">Add Book</a>
+                <a href="/members">Members</a>
+<a href="/issue-book">Issue Book</a>
+<a href="/issued-books">Issued Books</a>
+<a href="/return-book">Return Book</a>
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </nav>
+        
+        <div class="content">
+            <h1>Edit Book</h1>
+            
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <%= error %>
+                </div>
+            <% } %>
+            
+            <div class="form-container">
+                <form action="/update-book/<%= book.book_id %>" method="POST" id="editBookForm">
+                    <div class="form-group">
+                        <label for="book_name">Book Name:</label>
+                        <input type="text" id="book_name" name="book_name" value="<%= book.book_name %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="publisher_name">Publisher Name:</label>
+                        <input type="text" id="publisher_name" name="publisher_name" value="<%= book.publisher_name %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author">Author Name:</label>
+                        <input type="text" id="author" name="author" value="<%= book.author %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" id="quantity" name="quantity" value="<%= book.quantity %>" min="1" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Update Book</button>
+                        <a href="/books" class="btn-cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/script.js"></script>
+</body>
+</html>

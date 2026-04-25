@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issued Books - Library Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Library Management System</h2>
+            </div>
+            <div class="nav-menu">
+                <span>Welcome, <%= user.username %>!</span>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/books">Books</a>
+                <a href="/add-book">Add Book</a>
+                <a href="/members">Members</a>
+                <a href="/issue-book">Issue Book</a>
+                <a href="/issued-books" class="active">Issued Books</a>
+                <a href="/return-book">Return Book</a>
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <h1>Book Issue/Return History</h1>
+            
+            <% if (issues && issues.length > 0) { %>
+                <table class="book-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Book Name</th>
+                            <th>Member Name</th>
+                            <th>Email</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                        </thead>
+                    <tbody>
+                        <% issues.forEach(issue => { %>
+                            <tr>
+                                <td><%= issue.issue_id %></td>
+                                <td><%= issue.book_name %></td>
+                                <td><%= issue.member_name %></td>
+                                <td><%= issue.email %></td>
+                                <td><%= new Date(issue.issue_date).toLocaleDateString() %></td>
+                                <td><%= new Date(issue.due_date).toLocaleDateString() %></td>
+                                <td>
+                                    <% if (issue.return_date) { %>
+                                        <%= new Date(issue.return_date).toLocaleDateString() %>
+                                    <% } else { %>
+                                        -
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (issue.status === 'issued') { %>
+                                        <span style="background:#ff9800; color:white; padding:3px 8px; border-radius:3px;">📖 Issued</span>
+                                    <% } else { %>
+                                        <span style="background:#4caf50; color:white; padding:3px 8px; border-radius:3px;">✅ Returned</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <div class="no-records">
+                    <p>No transaction history found.</p>
+                    <a href="/issue-book" class="btn">Issue First Book</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

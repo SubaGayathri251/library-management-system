@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book - Library Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Library Management System</h2>
+            </div>
+            <div class="nav-menu">
+                <span>Welcome, <%= user.username %>!</span>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/books">Books</a>
+                <a href="/add-book">Add Book</a>
+                <a href="/members">Members</a>
+                <a href="/issue-book">Issue Book</a>
+                <a href="/issued-books">Issued Books</a>
+                <a href="/return-book" class="active">Return Book</a>
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <h1>Return Book</h1>
+            
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+            
+            <% if (issues && issues.length > 0) { %>
+                <table class="book-table">
+                    <thead>
+                        <tr>
+                            <th>Issue ID</th>
+                            <th>Book Name</th>
+                            <th>Member Name</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </thead>
+                    <tbody>
+                        <% issues.forEach(issue => { %>
+                            <tr>
+                                <td><%= issue.issue_id %></td>
+                                <td><%= issue.book_name %></td>
+                                <td><%= issue.member_name %></td>
+                                <td><%= new Date(issue.issue_date).toLocaleDateString() %></td>
+                                <td><%= new Date(issue.due_date).toLocaleDateString() %></td>
+                                <td>
+                                    <form action="/return-book" method="POST" style="display:inline">
+                                        <input type="hidden" name="issue_id" value="<%= issue.issue_id %>">
+                                        <input type="hidden" name="book_id" value="<%= issue.book_id %>">
+                                        <button type="submit" class="btn-edit" onclick="return confirm('Confirm return?')">Return Book</button>
+                                    </form>
+                                 </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <div class="no-records">
+                    <p>No books currently issued. All books are returned!</p>
+                    <a href="/issue-book" class="btn">Issue a Book</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

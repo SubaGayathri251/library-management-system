@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Library Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Library Management System</h2>
+            </div>
+            <div class="nav-menu">
+                <span>Welcome, <%= user.username %>!</span>
+                <a href="/dashboard" class="active">Dashboard</a>
+                <a href="/books">Books</a>
+                <a href="/add-book">Add Book</a>
+                <a href="/members">Members</a>
+                <a href="/issue-book">Issue Book</a>
+                <a href="/issued-books">Issued Books</a>
+                <a href="/return-book">Return Book</a>
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <h1>Welcome to Library Management System</h1>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Book Management</h3>
+                    <p>Add, edit, and manage book records</p>
+                    <a href="/books" class="btn">View Books</a>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Add New Book</h3>
+                    <p>Add new books to the library collection</p>
+                    <a href="/add-book" class="btn">Add Book</a>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Search Books</h3>
+                    <p>Search books by ID or name</p>
+                    <form action="/search-book" method="GET" style="margin-top: 15px;">
+                        <input type="text" name="id" placeholder="Enter Book ID" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                        <button type="submit" class="btn" style="width: 100%;">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/script.js"></script>
+</body>
+</html>
